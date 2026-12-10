@@ -63,3 +63,6 @@ html.spa .flagbar ~ main .sec.pg:not(#surec){padding-top:clamp(124px,12vw,150px)
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
 @media print{.rv{opacity:1;translate:none}.flagbar{display:none}}
+/* Hizmet kartındaki "taslakları incele" bağlantısı */
+.tile .more{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:10px;color:var(--hi);font-weight:600;text-decoration:none}
+.tile .more:hover{text-decoration:underline;text-underline-offset:4px}
