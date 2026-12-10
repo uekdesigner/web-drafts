@@ -1,0 +1,65 @@
+/* UEK Designer: geçişler, bayraklı şerit, altbilgi, tablet menü (gecis.css) */
+
+/* 1) Sayfadan sayfaya yumuşak geçiş (Chrome, Edge, Safari; Firefox'ta atlanır) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:ease}
+.nav{view-transition-name:site-nav}
+
+/* 2) Kaydırınca belirme (gecis.js sınıfları ekler; JS çalışmazsa içerik hep görünür) */
+.rv{opacity:0;translate:0 26px;transition:opacity .7s ease var(--rv-d,0ms),translate .7s cubic-bezier(.2,.7,.2,1) var(--rv-d,0ms)}
+.rv.rv-in{opacity:1;translate:0 0}
+
+/* 3) Üzerine gelince hafif yükselme */
+@media(hover:hover){
+  .tile,.plan,.cmp,.steps>li,.how>li{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+  .tile:hover,.plan:hover,.steps>li:hover,.how>li:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.35)}
+  .btn{transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease}
+  .btn:hover{transform:translateY(-1px)}
+}
+
+/* 4) Dayanışma şeridi: üstteki kayan şerit (44px) kadar yüksek; bayraklar yazının iki yanında, yazı HTML */
+.flagbar{--fb-h:44px;position:relative;display:flex;align-items:stretch;justify-content:center;height:var(--fb-h);overflow:hidden;background:#0b0a0a;border-bottom:1px solid rgba(226,182,92,.45)}
+.flagbar img{flex:none;display:block;width:calc(var(--fb-h)*2.1);height:100%;object-fit:cover}
+.flagbar .fb-l{object-position:0 50%}
+.flagbar .fb-r{object-position:100% 50%}
+.flagbar p{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;margin:0 clamp(14px,2.4vw,32px);color:#f3f0e8;font-size:14px;line-height:1.2;white-space:nowrap;text-align:center}
+.flagbar b{color:var(--hi);font-weight:700}
+.flagbar span{color:#d9d5cb}
+.flagbar .fb-3::before{content:"\2022";margin-right:10px;color:var(--gold)}
+@media(max-width:760px){.flagbar img{display:none}.flagbar p{flex:1;flex-direction:column;gap:1px;margin:0 10px;font-size:12.5px;line-height:1.25;white-space:normal}.flagbar .fb-3::before{display:none}.flagbar .fb-3{font-size:12px}}
+.flagbar + .nav:not(.stuck){top:calc(56px + var(--fbh,44px))}
+.flagbar ~ main .hero{padding-top:124px}
+
+/* 4b) Menü bağlantıları: sayfa yerinde açılır (sayfalar.js). JS yoksa tüm bölümler alt alta görünür. */
+html.spa:not([data-pg="home"]) .pg[data-pg="home"],
+html.spa:not([data-pg="hizmetler"]) .pg[data-pg="hizmetler"],
+html.spa:not([data-pg="uygulamalar"]) .pg[data-pg="uygulamalar"],
+html.spa:not([data-pg="sistemler"]) .pg[data-pg="sistemler"],
+html.spa:not([data-pg="iletisim"]) .pg[data-pg="iletisim"]{display:none}
+html.spa .pg{animation:pg-in .4s ease}
+@keyframes pg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html.spa .flagbar ~ main .sec.pg:not(#surec){padding-top:clamp(124px,12vw,150px)}
+.menu > a[aria-current="page"],.menu .dd-btn.on{color:var(--hi)}
+
+/* 5) Altbilgi site haritası */
+.fgrid5{grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr))}
+.foot nav a.sub{min-height:34px;padding-left:14px;color:var(--dim);font-size:14px}
+.foot nav a.sub::before{content:"";width:6px;height:1px;margin-right:8px;background:currentColor}
+.foot .loc{display:flex;align-items:center;min-height:40px;color:var(--dim);font-size:15px}
+@media(max-width:1060px){.fgrid5{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid5>div:first-child{grid-column:1/-1}}
+@media(max-width:640px){.fgrid5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 6) Tablet ve telefonda "Teklif al" üç çizgi menüsünün içine girer */
+.menu a.menu-cta{display:none}
+@media(max-width:900px){
+  .nav-r > .btn.gold{display:none}
+  .menu a.menu-cta{display:inline-flex;justify-content:center;margin-top:8px;color:#17130a;font-weight:700}
+}
+
+/* Hareketi azalt / yazdır */
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;translate:none;transition:none}
+  html.spa .pg{animation:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+@media print{.rv{opacity:1;translate:none}.flagbar{display:none}}
